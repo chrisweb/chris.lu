@@ -58,7 +58,7 @@ const WaveformCanvas = forwardRef<Waveform, IProps>(({ onWaveClickHandler, waveD
     // Initialize waveform on mount (runs once)
     useEffect(() => {
 
-        if (typeof waveformRef !== 'function' && waveformRef !== null && waveformRef.current === null) {
+        if (typeof waveformRef !== 'function' && waveformRef?.current === null) {
             waveformRef.current = initializeWaveform([])
         }
 
