@@ -24,8 +24,6 @@ const Disclaimer: React.FC = () => {
             <p className="fontSmall fontDarker alignLeft">
                 <FontAwesomeIcon icon={faComments} className="startInlineIcon" />
                 Suggestions and Ideas are appreciated, please use the&nbsp;
-                <BaseLink href="https://discord.gg/4p59CCTUAJ">chris.lu Discord server</BaseLink>
-                or the&nbsp;
                 <BaseLink href="https://github.com/chrisweb/chris.lu/discussions">discussion board</BaseLink>
                 to leave feedback or ask a question.
             </p>
