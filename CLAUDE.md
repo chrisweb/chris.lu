@@ -9,19 +9,20 @@ Source code for chris.lu — a personal blog (tutorials + about-me pages) built 
 ## Commands
 
 * `npm run dev` — dev server (Turbopack)
-* `npm run build` — runs lint first, then `next build --turbopack`
-* `npm run lint` / `npm run lint-fix` — ESLint over code AND `.mdx` content (cached in `.next/cache/eslint/`); `lint-nocache` when the cache misbehaves
+* `npm run build` — plain `next build` (Turbopack), it does NOT lint, so run `npm run lint` yourself before committing
+* `npm run lint` / `npm run lint-fix` — ESLint over code AND `.mdx` content (cached in `.eslintcache`); `lint-nocache` when the cache misbehaves
 * `npm run check-urls` — dead-link check for MDX content (run sporadically, not part of the build)
 
-There is no test suite. Node >= 20.11.0 required.
+There is no test suite. Node >= 22.13.0 required.
 
 ## Dev server
 
-When I give you tasks always assume you are in the development environment. Do never assume or try to access preview or production.
+Always assume the development environment. Do not access preview or production, except to follow a release (see Releasing).
 
-The dev server is always running in another terminal. Do not attempt to start or shut it down yourself.
-
-If you need logs or access to the dev server ask the user.
+* The dev server may already run in the user's own terminal. A server you did not start is never yours to stop or restart.
+* Port 3000 is often held by another project (holoarcade), check which repo the listening process belongs to before testing against it.
+* When nothing listens on port 3000 and your work needs the app, start `npm run dev` yourself as a background task, never a second one. Shut it down as soon as that work is done, then check that the port is free.
+* Logs of the running server, including the forwarded browser console, are in `.next/dev/logs/next-development.log`.
 
 ### Stopping Next.js fully on Windows
 
@@ -31,13 +32,13 @@ Kill the whole tree by matching the command line, then always verify the port is
 
 ```powershell
 Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" |
-    Where-Object { $_.CommandLine -like '*start-server*' -or $_.CommandLine -like '*next*dev*' -or $_.CommandLine -like '*turbopack-node*' } |
+    Where-Object { $_.CommandLine -like '*\chris.lu\*' -and ($_.CommandLine -like '*start-server*' -or $_.CommandLine -like '*next*dev*' -or $_.CommandLine -like '*turbopack-node*') } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 
 Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue
 ```
 
-The second command must return nothing. If it still lists a connection, resolve its `OwningProcess` with `Get-Process -Id` and kill that PID directly.
+The `*\chris.lu\*` part matters: without it the command also kills the dev servers of other projects. The second command must return nothing. If it still lists a connection, resolve its `OwningProcess` with `Get-CimInstance Win32_Process` and kill that PID only if its command line is in this repo.
 
 Notes: filter on the command line rather than killing every `node.exe` — MCP servers (Playwright) and other tooling also run as `node.exe`. Prefer `Stop-Process` over `taskkill`, which can be blocked by the agent sandbox. `Start-Process … -NoNewWindow` children also die when the launching PowerShell tool call ends, so a server started in one call is already gone by the next one — start it and probe it inside a single call.
 
@@ -47,11 +48,25 @@ After uninstalling a dependency that server-side code loaded (anything reachable
 
 ## Testing with Playwright
 
-For testing/debugging in a real browser, the Playwright MCP server is configured in `.mcp.json` (`mcp__playwright__*` tools): navigate pages, read console messages, and take screenshots against the running dev server (see the Dev server section — do not start it yourself). Use it to verify things a build can't prove — e.g. the neonRoad WebGL header (click "press start" first, the initial header is a static fallback image) or MDX rendering. Playwright writes its logs/snapshots to `.playwright-mcp/`.
+For testing/debugging in a real browser, the Playwright MCP server is configured in `.mcp.json` (`mcp__playwright__*` tools): navigate pages, read console messages, and take screenshots against the running dev server (see the Dev server section). Use it to verify things a build can't prove — e.g. the neonRoad WebGL header (click "press start" first, the initial header is a static fallback image) or MDX rendering. Playwright writes its logs/snapshots to `.playwright-mcp/`.
 
-Multiple agent sessions share the same Playwright browser, so lock it before use to avoid another agent hijacking your session: create `.playwright-mcp/.lock` containing your session id and a timestamp. If the lock file already exists, another agent is using the browser — wait a bit and try again (a lock older than \~10 minutes is likely stale from a crashed session and may be removed). Always delete the lock file when you are done.
+All agent sessions on this machine, including those of other projects, share the same Playwright browser, so lock it before use: create `.playwright-mcp/.lock` containing your session name (first line of `ListAgents`), what you use the browser for and a UTC timestamp. The lock file is per repo, so also look for one in `../holoarcade/.playwright-mcp/.lock`. If another session holds the browser, wait or ask it with `SendMessage`, never remove a fresh lock that is not yours (a lock older than \~10 minutes is likely stale). Right after your last browser call, use `browser_close` and delete your lock file, never end a turn with the browser still locked.
+
+`.mcp.json` calls `npx.cmd` with its full path on purpose: with a plain `npx` the server failed to start ("'npx' is not recognized"), because the Windows system PATH started with an empty entry.
 
 **Turbopack + MDX plugins**: Turbopack requires the MDX plugin config in `next.config.ts` to be JSON-serializable (plugin names as strings, options as plain objects). Plugins whose options need JS values (the custom github-alerts `build` function, shiki transformers, the autolink-headings `properties` callback) or that lack a default export live in wrapper modules under `lib/mdx/` that export a `[plugin, options]` tuple, referenced by absolute path. Don't move those options back inline into `next.config.ts` — that breaks the Turbopack build. Editing a `lib/mdx/` wrapper requires a dev-server restart (they're loaded by the MDX loader, not watched). The `build` script is plain `next build` — Turbopack is the default since Next.js 16, no flag needed. `@next/mdx` does add a `webpack` function to the config, and Next bails when it defaults to Turbopack and finds a `webpack` config with no `turbopack` config (`lib/turbopack-warning.js`, `process.exit(1)`) — but @next/mdx also sets `nextConfig.turbopack` whenever `process.env.TURBOPACK` is set, so that guard never fires here. Building with `--webpack` is broken anyway on Next 16.2+ (MDX metadata false-positive, vercel/next.js#91735).
+
+## Updating dependencies
+
+* Never use `npm audit fix`, `overrides` or lock file only changes. Bump the versions in `package.json` (exact versions) and run `npm install`. If an advisory remains in an indirect package, report which dependency pulls it in.
+* Ask before downgrades, pins or other version decisions.
+* Update in groups, with a lint and a build after each one, then test in dev.
+* These have to move together: `next` with all `@next/*` packages, `react` with `react-dom` and `@react-three/fiber` (it caps the supported React version), `three` with `postprocessing` (it caps the supported three version).
+* `rehype-github-alerts` is the author's own package, chris.lu is used to test its beta releases live.
+
+## Releasing
+
+Commit to `preview` and push, Vercel builds a preview deployment of every commit. When that build succeeded, open a pull request from `preview` to `main`, merging it triggers the production build. `main` requires a passing CodeQL scan and a review, so the user merges the pull request. Do not push the next release to `preview` while a pull request is still open, the commits would end up in it.
 
 ## Architecture
 
@@ -95,12 +110,8 @@ Multiple agent sessions share the same Playwright browser, so lock it before use
 * Images go in `public/assets/images/`; animated images under `public/assets/images/animated/` get immutable cache headers from `next.config.ts`.
 * Several tutorial MDX pages document older setups (e.g. ESLint 9 with jsx-a11y) — that is article content, not a reflection of this repo's current config; don't "sync" the repo to match tutorial text or vice versa unless asked.
 
-<!-- BEGIN:nextjs-agent-rules -->
+## Next.js agent rules
 
-# This is NOT the Next.js you know
+`next dev` writes its rules for AI agents to `AGENTS.md` and recreates that file when it is missing, so keep it committed and do not edit its managed blocks. Its upgrade reminders are no permission to upgrade, ask first.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+@AGENTS.md
