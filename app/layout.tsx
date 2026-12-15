@@ -8,7 +8,7 @@ import type { Metadata, Viewport } from 'next'
 import { sharedMetaData } from '@/shared/metadata'
 import { metadataBaseUrl, siteDescription } from '@/shared/site'
 import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+import SpeedInsights from '@/components/analytics/SpeedInsights'
 
 export const metadata: Metadata = {
     // resolves relative metadata urls (open graph / twitter images)
