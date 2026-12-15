@@ -6,7 +6,7 @@ import SectionJsonLd from '@/components/seo/SectionJsonLd'
 
 export const metadata = {
     title: 'HoloArcade',
-    description: 'HoloArcade.ai, the AI holo-simulation platform I have been building on my own for the last 6 months: build worlds and characters, then step into them.',
+    description: 'HoloArcade.ai, the AI holo-simulation platform I have been building on my own since December 2025: build worlds and characters, then step into them.',
     alternates: {
         canonical: 'https://chris.lu/holoarcade',
     },
@@ -24,17 +24,34 @@ export const metadata = {
 
 # HoloArcade <span className="emoji">🕹️</span>
 
-<a href="https://www.youtube.com/watch?v=2-NXn-Jdfj0" target="_blank" rel="noopener noreferrer" className={styles.trailer}>
+<a href="https://www.youtube.com/watch?v=2-NXn-Jdfj0" target="_blank" rel="noopener noreferrer" className={styles.poster}>
     ![still from the animated HoloArcade beta trailer, the silhouette of a person standing in a bright doorway at the entrance of a dark holo-deck room made of glowing grid lines](../../public/assets/images/app/holoarcade/beta-trailer-thumbnail.png '{ banner }')
     <span className={styles.playButton} aria-hidden="true"><FontAwesomeIcon icon={faPlay} /></span>
-    <span className={styles.watchPill}>Watch the beta trailer on YouTube <FontAwesomeIcon icon={faArrowUpRightFromSquare} size="sm" className="inlineIcon" /></span>
+    <span className={styles.pill}>Watch the beta trailer on YouTube <FontAwesomeIcon icon={faArrowUpRightFromSquare} size="sm" className="inlineIcon" /></span>
 </a>
 
-I'm a solo indie dev, and for the last 6 months I have been building something I have wanted since I first watched sci-fi as a kid: [HoloArcade](https://www.holoarcade.ai), a community driven and AI powered platform where you build your own holo-worlds and holo-characters, and then step into them.
+I'm a solo indie dev, and since December 2025 I have been building something I have wanted since I first watched sci-fi as a kid: [HoloArcade](https://www.holoarcade.ai), a community driven and AI powered platform where you build your own holo-worlds and holo-characters, and then step into them.
 
-It is in **beta** and open to everyone, so if the trailer above made you curious, you can [try it out right now](https://www.holoarcade.ai) <span className="emoji">🚀</span>
+The beta launched in August 2026, and HoloArcade is now in **early access**, in the Steam sense of the word: you can play it today, it is not finished, and what players tell me shapes what I build next. It will stay in early access for at least another year, with regular updates. Creating an account is free (you need to be 18 or older, [more about that below](#18-but-not-an-adult-website)), and during the beta every new account gets **500 free coins**, so if the trailer above made you curious, you can [try it out right now](https://www.holoarcade.ai) <span className="emoji">🚀</span>
 
-## From "to be continued" to a beta
+> [!NOTE]  
+> I love AI, I think it is beautiful how it allows people to express themselves, and to do things they could never have done before. But to be frank, something also makes me sad: AI companies have ripped off the internet, by branding everything that ever got published as fair use. No, the internet is not fair use, and even though fair use is very valuable, it is not as all encompassing as AI companies make it look. Fair remuneration of content creators must be the base of a working economy. I think AI should exist, but I also think its brains should get fed with content acquired from sources that fairly remunerate the people who created it.
+
+## Start here
+
+There are two quick ways to find out what HoloArcade is about, depending on whether you would rather play first or build first.
+
+The quickest one is to play a simulation somebody already built, and this month that is **Christmas in Evergleam**, a fairytale town on the morning of the 23rd of December. You start as a guest in the common room of The Sugarplum Inn, a stranger to everyone but Santa, and from there it is up to you: a snowman calls out the hour at the Christmas Market, and up at Santa's Workshop an inventor, a stablehand and an archivist are busy getting ready for Christmas Eve <span className="emoji">🎄</span>
+
+<a href="https://www.holoarcade.ai/simulation/christmas-in-evergleam/841ada61-212a-4c95-bf77-2cf5b6880a3b" target="_blank" rel="noopener noreferrer" className={styles.poster}>
+    ![the card of the Christmas in Evergleam simulation, Santa, a red haired elf and a snowman in a green cloak standing in front of a snowy Christmas market at dusk](../../public/assets/images/app/holoarcade/christmas-in-evergleam.png '{ banner }')
+</a>
+
+Its page opens without an account, so you can [meet the cast of Christmas in Evergleam](https://www.holoarcade.ai/simulation/christmas-in-evergleam/841ada61-212a-4c95-bf77-2cf5b6880a3b) before you sign up and play it for free. With the January update I will put a new simulation here, and in the meantime [Explore](https://www.holoarcade.ai/explore) has all the others, from pirates in Port Royal to the neon streets of a cyberpunk city.
+
+The second one is to build your own, which takes a bit longer, but is sometimes the more rewarding of the two, and it is still fast, because the Computer does the building for you. Once you have an account, the home page offers to **enter your holo-chamber**, you describe the character you would like to meet, and they appear in your holo-chamber right away, so you can already interact with them while the Computer builds the rest of the world around you.
+
+## From "to be continued" to early access
 
 At the very end of my [games](/games) page I wrote that watching solo devs build their dream game had reignited my desire to make my own game someday, but that I didn't have 3 to 4 years of savings lying around to do it, so "who knows what will happen next... to be continued".
 
@@ -42,55 +59,122 @@ This is the "to be continued" <span className="emoji">😅</span>
 
 It is not the game I imagined back when I was typing BASIC listings into an Amstrad CPC (that story is on my [about me](/about_me) page), it turned into something else entirely: not one game, but a machine that lets you build your own.
 
+AI has empowered me to create things I could not have built a few years ago, and that is exactly what I want HoloArcade to do for the people who use it: give creative people a way to create their own worlds, and to populate them with interesting characters.
+
 ## What HoloArcade is
 
-The mental model is not "chat with a character card", it is "run your own holodeck". You describe what you want, and no prompt engineering degree is required.
+The mental model is not "chat with a character card", it is "run your own holodeck": a simulation brings a world and its AI characters to life around you, and you step in and interact with everyone you meet.
 
 Pick a visual style, set a theme, and drop in whoever you want. A ninja, a caveman, and an alien having coffee in an 80s diner? That is a perfectly valid Wednesday <span className="emoji">🛸</span>
+
+And you won't find a single prompt box. I took my inspiration from video games that let you create characters and build worlds: you compose your creations from curated options and watch them come to life, so you don't need to be fluent in English, or a prompt engineer, to build something great.
 
 ## Two ways to build
 
 I wanted world and character building to feel more like playing a game than like wrestling with prompts, so there are two ways to do it:
 
-* **Talk to the Computer**, an onboard virtual intelligence that builds with you. Describe what you want and watch a playable holo-world take shape: the map, the scenes, the characters, ready to run from the first second
-* **Or take manual control** with the step-by-step builders. Okay, yes, under the hood it is a form with a few sliders, but let me have my moment <span className="emoji">😉</span>
+* **Ask the Computer**, an onboard virtual intelligence that builds with you. Describe what you want in plain words, like "a smoky 1940s jazz club", and it asks you a few questions, one at a time, with answers you can click (or hit "Pick the rest for me" and let it decide). Your plan fills in on a card while you answer, and nothing gets created until you say yes. Messaging the Computer is free, you only pay for the pictures it generates
+* **Or take manual control** in the Architect, the step by step builders. They open in a simple view that only shows what you need, and an extended view has every last option. Okay, yes, under the hood it is a form with a few sliders, but let me have my moment <span className="emoji">😉</span>
+
+Both work on the same drafts, so you can start with one and finish with the other.
 
 ## Living simulations
 
-Once your world is built, you can actually step into it. You land on your world map, walk into any location you built, and interact with whoever is there. You are a player inside the world, not glued to a single character, so you can switch between anyone you meet.
+Once your world is built, you can step into it. You land on your world map, walk into any place you built, and interact with whoever is there. You are a player inside the world, not glued to a single character, so you can switch between anyone you meet, or select up to five characters at once and the whole table answers, each in their own words.
 
-Change the time of day and the world moves with you: the light changes, and the characters go about their schedules, at work in the afternoon, at home at night. Suggest a change of outfit, or suggest moving somewhere else together and, if the character agrees, you travel there and the story continues.
+Characters have a life of their own: an occupation, a home, and a schedule, at work on weekday mornings and at the harbor on Sunday. Move the clock forward and the world moves with you, the light changes, the weather too if you want it to, and everybody goes about their day. Suggest going somewhere together, a change of outfit, or "be my apprentice", and the character answers in the story, and may well say no <span className="emoji">😅</span>
 
 These are the parts I am the most proud of:
 
-* **Characters that actually remember you.** There is no shared pool of knowledge, every character keeps their own layered memory of you, shaped by how you treated them, and like a real memory the small details fade
-* **Outfits that stay put.** No more clothes changing at random between two images, the wardrobe system tracks what everybody is wearing and it only changes when the story calls for it
-* **Moments you can keep.** Freeze a scene between you and a character as a favorite moment, then regenerate it as a fresh image, a voice clip, or a video of that exact moment
-* **Worlds you can hear.** Character voices and ambient music per world, per location, and per scene, because hearing a place changes everything
+* **Characters that actually remember you.** There is no shared pool of knowledge, every character keeps their own layered memory of you, shaped by how you treated them, and like a real memory the small details fade. They also only know what they were told or overheard: announce an engagement at dinner and the whole table knows, while the character in the next room has no idea yet
+* **Outfits that stay put.** No more clothes changing at random between two images, the wardrobe system tracks what everybody is wearing, and it only changes when the story calls for it (or when a character's schedule says it is time for their work uniform)
+* **Moments you can keep.** Every reply comes with an image, a voice, and a video button, to turn that exact moment into a picture, a voice clip, or a short video
+* **Worlds you can hear.** Character voices and ambient music per world, per place, and per scene, because hearing a place changes everything
+* **Nothing is scripted.** I call them simulation mechanics and not features, on purpose: in a game mechanic a scripted condition decides the outcome, in a simulation mechanic the AI behind the character decides, based on their mood, their history with you, their personality, and where they are in the world
+
+## Where HoloArcade is going
+
+Today's simulations are the first step towards living worlds, where characters follow schedules, do different activities at different places during the day, and have relationships with each other, and with you. From here, HoloArcade grows in three directions:
+
+* **Deeper simulations.** Simulating more aspects of the characters and their worlds, then expanding into AI generated storytelling, so that today's sandbox simulations can be turned into real AI novels
+* **Game mechanics.** Meters, quests, an inventory and items, and an economy
+* **New engines.** Today HoloArcade plays like an adventure game or a visual novel, turn by turn. Next come 3D and real time engines, for open worlds populated with AI NPCs, and this direction is already in development
+
+Each direction gets its updates independently of the other two, and I keep prototyping, and expanding my labs (more about those further down), to explore all three in parallel. So some releases will bring more for one direction than for the others, and that will change with every release.
 
 ## A community, not just a sandbox
 
-Your creations stay private until you decide otherwise. When a simulation is ready you can publish it, and every release is a numbered version, a bit like a small game studio would do it. You can also [explore what other people have published](https://www.holoarcade.ai/explore) and play their simulations, adopt community characters and worlds into your own (credits travel with the content, movie style), or just hang out in the [forum](https://www.holoarcade.ai/forum) and talk about the platform.
+Your creations stay private until you decide otherwise. When a simulation is ready you can publish it, and every release is a numbered version, a bit like a small game studio would do it. You can also [explore what other people have published](https://www.holoarcade.ai/explore) and play their simulations, use community characters and worlds in your own simulations, or copy and remix them when their creator allows it (credits travel with the content, movie style), or just hang out in the [forum](https://www.holoarcade.ai/forum) and talk about the platform.
+
+## Safe by design
+
+Building from curated options instead of prompts is also what keeps HoloArcade safe: the models that generate the images, voices, and music never get handed free text asking for something the platform does not offer. There are no uploads either, you can't bring in photos or voice recordings, which makes deepfakes of real people impossible.
+
+## 18+, but not an adult website
+
+HoloArcade is for adults only (18+), which is why people often ask me if it is an adult website. It is not. With Naughty Mode disabled, HoloArcade is on the same level as video games rated 13+, and with Naughty Mode enabled it is around 17+. To enable Naughty Mode, you first need to verify your age, through a third party service.
+
+Romance is allowed, full nudity is not. My goal is role play first, realism where possible, and always law abiding. Violence and gore are limited too, simply because that is my personal preference for the project.
+
+The main reason HoloArcade is 18+ is that we are all still finding out a lot about AI, about what is great about it, but also about what its dangers are. I want to make sure it is safe first, and if I can measurably make it safe, I will try to lower the age of entry, with age adjusted guardrails in place.
+
+## Labeling AI as AI
+
+I am aware that a platform like HoloArcade could add to the proliferation of AI slop, and I keep an eye on how that situation evolves. What I can do is make sure that everything that comes out of HoloArcade is clearly labeled: every image, voice clip, video, and song generated on the platform gets signed with [C2PA](https://c2pa.org) Content Credentials, a well known open standard for content provenance. That signature declares that the file was generated by AI on HoloArcade, and because it is embedded in the file itself, it stays with the file when you download it and share it. Whenever a social network allows it, I also mark what I publish there as AI generated.
+
+I think it is important to always label AI for what it is, so that people can tell AI generated content apart from content made by humans.
 
 ## Built by one person, on the stack I write about
 
-If you read the [tutorials](/web_development) on this blog, the stack will look familiar, it is the same one, pushed a lot harder: Next.js 16 with the App Router and cache components, React 19 and Tailwind v4.
+If you read the [tutorials](/web_development) on this blog, the stack will look familiar, it is the same one, pushed a lot harder: Next.js 16 with the App Router and cache components, React 19 and Tailwind v4. Behind it there is a Neon Postgres database with Drizzle, Better Auth for the accounts, Stripe for the coin shop, the AI SDK, and Vercel Workflow, which runs every image, voice, and video generation as a durable background job, so it keeps going when you leave the page, and if you cancel it, you get your coins back.
 
-I did code the entire project using AI, but I did not blindly vibe code it, what I did is AI assisted coding, meaning I reviewed every single line of code the AI wrote.
+Players never see the names of the AI models, they pick codenames like Fancy Peacock or Leftover Lasagna instead. Behind each codename the server runs a different model for each task, and that combination is the real work, not any single model.
 
-My trick to keep the knowledge inside the repository, instead of losing it in a chat history, is this one. Before any work starts, I ask the AI to write a markdown plan into a folder called `plans`, in which it describes what it is going to do, and I ask it to add optional questions at the end of that plan. Answering those questions clears up most of the misunderstandings before a single line of code gets written.
+Keeping that combination at its best is the job of the labs, internal tools I built for myself. Whenever a new model comes out, or a prompt changes, a lab runs the same scenes on the candidates side by side, with the quality, the speed, and the cost of every reply and every picture. AI judges score the replies, and a blind mode hides which model wrote what, because whether a character sounds alive or dry is something you need to read, not just measure. That turns "is this new model better?" into a quick analysis instead of a gut feeling, so HoloArcade keeps improving itself, and its harness stays fine tuned, month after month.
 
-Then, when the work is done, I ask the AI to convert the knowledge from that plan into markdown documentation that goes into a `docs` folder. Those documents are the knowledge history of the project, and each of them has a changelog like section, so that months later the AI and I can still remember what we did, and why we did it that way.
+## AI assisted coding, not vibe coding
 
-Doing all of it alone means design, prompts, database, billing, moderation, legal pages, and the trailer, are all the same person. Some days that is exhausting, most days it is the most fun I have had building software <span className="emoji">🤖</span>
+I did code the entire project using AI, but I did not blindly vibe code it. Since I started HoloArcade I have embraced AI assisted coding, which for me is the opposite of vibe coding. Vibe coding makes developers blind, and I think it is a hype that will die, but I love AI assisted coding, where the human is in charge, guiding the AI towards a goal that we then achieve together. And yes, that means I reviewed every single line of code the AI wrote.
+
+A new feature usually goes like this: I discuss the problem with one or more AIs, then we write down a plan, then I let the AI code, but I check in regularly to see how it progresses, which files it edits, and what changes it makes. Then we test, I test manually on the side, the AI tests manually too, in a real browser using Playwright, and the unit tests run in the background. And finally, we deploy.
+
+The most important rule I gave my AI coding agent is to stop and ask me whenever it is in doubt, or at a crossroads. That is what keeps me in control of the project, and it is how I still know which part does what, and where a certain piece of logic is implemented. Without it, AI assisted coding makes you lose control, and in my opinion that is what makes developers dislike AI: they feel like they are not in control anymore. Continuous question and answer cycles fix that.
+
+I explain how I work with AI in a lot more detail in [my little guide to AI assisted coding](/web_development/tutorials/ai-assisted-coding), but there is one trick I want to share here too.
+
+My trick to keep the knowledge inside the repository, instead of losing it in a chat history, is in those plans. Before any work starts, I ask the AI to write a markdown plan into a folder called `plans`, in which it describes what it is going to do, and I ask it to add optional questions at the end of that plan. Answering those questions clears up most of the misunderstandings before a single line of code gets written.
+
+Then, when the work is done, I ask the AI to convert the knowledge from that plan into markdown documentation that goes into a `docs` folder. Those documents are the knowledge history of the project, and each of them has a changelog like section, so that months later the AI and I can still remember what we did, and why we did it that way. One year in, that is 115 documents, 57 test plans, and more than 1,500 commits.
+
+## Why I build it
+
+I am a solo indie dev, and I have put a lot of knowledge and effort into this platform, because everything I am, and everything I like in life, is about role playing, building worlds, and having fictional adventures. HoloArcade combines my passion for programming and AI with my love for [video games](/games).
+
+Doing all of it alone means design, prompts, database, billing, moderation, legal pages, the trailer, and the release notes, are all the same person. Some days that is exhausting, most days it is the most fun I have had building software <span className="emoji">🤖</span>
+
+I would love to work on HoloArcade full time some day, but to be honest, today it is very, very far from being viable, which is why, for now, I focus more on maintaining and promoting the project than on coding new features.
 
 ## Free to play, coins for the heavy lifting
 
-Interacting with characters is 100% free. Generating media, or using the heavy duty advanced models, runs on HoloArcade coins from the [shop](https://www.holoarcade.ai/shop). That is what keeps the servers from melting, and the lights on <span className="emoji">💡</span>
+Creating an account is free, there are no ads, and interacting with the characters is free with the base AI model. Building with the Computer is free too, apart from the images it generates. Coins from the [shop](https://www.holoarcade.ai/shop) pay for the premium AI models, which are the better storytellers, and for generating images, voices, videos, and music. That is what keeps the servers from melting, and the lights on <span className="emoji">💡</span>
+
+There is no subscription, on purpose: you pay for what you use, and your coins never expire. And while the beta lasts, every new account starts with 500 free coins.
 
 ## Tell me what you think
 
-I would genuinely like you to [try HoloArcade](https://www.holoarcade.ai) and then tell me what you think. What did you like, what annoyed you, and what should I build next? The [FAQ](https://www.holoarcade.ai/faq) answers the most common questions, and the [forum](https://www.holoarcade.ai/forum) is the best place to leave feedback.
+I would genuinely like you to [try HoloArcade](https://www.holoarcade.ai) and then tell me what you think, that is what early access is for. What did you like, what annoyed you, and what should I build next? Knowing how you experience the project helps me a lot to decide what I work on next. That does not mean I can do everything at once, but I want HoloArcade to be a project where the community is involved.
+
+That is also why I added a [forum](https://www.holoarcade.ai/forum), which is the best place to leave feedback. I thought about using one of the well known external tools for the community, but in the end I decided I wanted a community that is built into the platform itself, a place for discussions, and for people to promote what they created on HoloArcade. That does not mean I don't visit other platforms, you can also find HoloArcade on:
+
+* [YouTube](https://www.youtube.com/@holoarcadeai)
+* [Bluesky](https://bsky.app/profile/holoarcade.bsky.social)
+* [X](https://x.com/HoloArcadeai)
+* [Instagram](https://www.instagram.com/holoarcade.ai)
+* [Reddit](https://www.reddit.com/user/HoloArcade/), where I post as u/HoloArcade
+
+And if you have a question first, the [FAQ](https://www.holoarcade.ai/faq) answers the most common ones.
+
+Every update gets its release notes on the [HoloArcade blog](https://www.holoarcade.ai/blog) (there is an [RSS feed](https://www.holoarcade.ai/blog/feed.xml) too), so that is where to look for everything that changed since I last updated this page, in December 2026.
 
 To be continued... again <span className="emoji">🌌</span>
 
