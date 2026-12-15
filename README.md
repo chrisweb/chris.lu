@@ -39,7 +39,7 @@ Content is written as MDX files in the `app/` directory with YAML frontmatter fo
 
 ### Prerequisites
 
-* **Node.js** >= 20.11.0
+* **Node.js** >= 22.13.0
 * **npm** (comes with Node.js)
 
 ### Installation & First Run
@@ -66,7 +66,7 @@ Content is written as MDX files in the `app/` directory with YAML frontmatter fo
 
 * **Port already in use**: Set a custom port with `PORT=3001 npm run dev`
 * **Build errors**: Try `npm run lint-fix` to auto-fix linting issues
-* **Node version mismatch**: Check your Node version with `node -v` (must be >= 20.11.0)
+* **Node version mismatch**: Check your Node version with `node -v` (must be >= 22.13.0)
 
 ## Development Workflow
 
@@ -79,7 +79,7 @@ Content is written as MDX files in the `app/` directory with YAML frontmatter fo
 
 The project uses ESLint 9 with flat config for code and MDX content:
 
-* `npm run lint` - Check code and MDX for issues (used in build)
+* `npm run lint` - Check code and MDX for issues (not part of the build)
 * `npm run lint-fix` - Auto-fix linting problems
 * `npm run lint-nocache` - Lint without cache (useful for debugging)
 * `npm run lint-debug` - Verbose linting output
