@@ -55,11 +55,15 @@ const vt323 = VT323({
     display: 'swap',
 })
 
+// fonts that are not visible on a first load (cassette dialog, code
+// blocks) do not get preloaded, a preload competes for bandwidth with the
+// render blocking css and delays the first paint on slow connections
 const architectsDaughter = Architects_Daughter({
     subsets: ['latin'],
     variable: '--font-architectsDaughter',
     weight: ['400'],
     display: 'swap',
+    preload: false,
 })
 
 const sourceCodePro = Source_Code_Pro({
@@ -67,6 +71,7 @@ const sourceCodePro = Source_Code_Pro({
     variable: '--font-sourceCodePro',
     weight: ['400'],
     display: 'swap',
+    preload: false,
 })
 
 const anta = Anta({
