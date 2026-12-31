@@ -54,7 +54,7 @@ const ImageDispatch: React.FC<ImageProps> = (props) => {
                 fetchPriority="high"
                 loading="eager"
                 placeholder="blur"
-                alt={alt || ''}
+                alt={alt}
                 {...newImageProps}
             />
         )
@@ -62,7 +62,7 @@ const ImageDispatch: React.FC<ImageProps> = (props) => {
 
     if (imageType === 'meme' || imageType === 'photo' || imageType === 'screenshot') {
         return (
-            <ImageWithDialog {...(newImageProps as IImageWithDialog)} alt={alt || ''} />
+            <ImageWithDialog {...(newImageProps as IImageWithDialog)} alt={alt} />
         )
     }
 
@@ -79,7 +79,7 @@ const ImageDispatch: React.FC<ImageProps> = (props) => {
                 quality={90}
                 loading="lazy"
                 placeholder="blur"
-                alt={alt || ''}
+                alt={alt}
                 {...newImageProps}
             />
         )
@@ -95,7 +95,7 @@ const ImageDispatch: React.FC<ImageProps> = (props) => {
                 }}
                 unoptimized
                 placeholder="blur"
-                alt={alt || ''}
+                alt={alt}
                 {...newImageProps}
             />
         )
@@ -113,7 +113,7 @@ const ImageDispatch: React.FC<ImageProps> = (props) => {
             quality={90}
             loading="lazy"
             placeholder="blur"
-            alt={alt || ''}
+            alt={alt}
             {...newImageProps}
         />
     )
