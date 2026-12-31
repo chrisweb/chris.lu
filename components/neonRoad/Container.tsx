@@ -8,6 +8,8 @@ import PlayerUI from './player/UI'
 import { PlayerCore } from 'web-audio-api-player'
 import HeaderTitle from '@/components/header/Title'
 import LoadingScreen from './loading/Screen'
+import AnimationErrorBoundary from './loading/ErrorBoundary'
+import type { LoadingStep } from './loading/steps'
 import ButtonWithIcon from '@/components/base/button/WithIcon'
 import styles from './container.module.css'
 import { faPowerOff } from '@fortawesome/free-solid-svg-icons'
@@ -23,18 +25,19 @@ import { faPowerOff } from '@fortawesome/free-solid-svg-icons'
 // false (for example if using window it is undefined)
 const NeonRoadCanvas = dynamic(() => import('./Canvas'), {
     ssr: false,
-    loading: () => <LoadingScreen />,
 })
 
 const Container: React.FC = () => {
 
     const [animationState, setAnimationState] = useState(false)
+    const [loadingStepState, setLoadingStepState] = useState<LoadingStep>('code')
 
     const containerRef = useRef<HTMLDivElement>(null)
     const playerRef = useRef<PlayerCore>(null)
     const powerOffButtonRef = useRef<HTMLButtonElement>(null)
 
     const playCallback = useCallback((playMusic: boolean) => {
+        setLoadingStepState('code')
         setAnimationState(true)
         if (playMusic) {
             playerRef.current?.play().catch((error: unknown): void => {
@@ -63,15 +66,21 @@ const Container: React.FC = () => {
             <PlayerUI ref={playerRef} />
             <div ref={containerRef} className={styles.neonRoadContainer}>
                 <HeaderTitle />
+                {/* always there: the scene fades in on top of it, and it is what remains if the scene fails */}
+                <StaticImage altText={altText} />
                 {!animationState && (
-                    <>
-                        <StaticImage altText={altText} />
-                        <StartScreen playCallback={playCallback} />
-                    </>
+                    <StartScreen playCallback={playCallback} />
                 )}
                 {animationState && (
                     <>
-                        <NeonRoadCanvas altText={altText} containerRef={containerRef} />
+                        <AnimationErrorBoundary>
+                            <NeonRoadCanvas
+                                containerRef={containerRef}
+                                loadingStep={loadingStepState}
+                                onLoadingStep={setLoadingStepState}
+                            />
+                            <LoadingScreen step={loadingStepState} />
+                        </AnimationErrorBoundary>
                         <ButtonWithIcon clickCallback={powerOffCallback} whichIcon={faPowerOff} ref={powerOffButtonRef} />
                     </>
                 )}

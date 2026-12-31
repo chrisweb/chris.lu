@@ -1,4 +1,12 @@
-import type { Object3D } from 'three'
+import type { IUniform, Object3D } from 'three'
+
+// delta is huge after a pause (for example when switching tabs), without the limit everything would jump
+const limitDelta = (delta: number): number => Math.min(delta, 0.1)
+
+// moves the clock of a shader forward, it stands still while the animation is paused
+const advanceTime = (time: IUniform<number>, delta: number): void => {
+    time.value += limitDelta(delta)
+}
 
 type MoveFromAToBInLoopType<Objects_Refs> = (delta: number, objectsRefs: Objects_Refs[], cameraZPosition: number, distanceToNextObject: number) => void
 
@@ -6,7 +14,7 @@ const moveFromAToBInLoop: MoveFromAToBInLoopType<Object3D> = (delta, objectsRefs
 
     const objectsBehindCamera = []
     const speed = 0.05
-    const newZPosition = delta * speed
+    const newZPosition = limitDelta(delta) * speed
 
     // move all the objects by newZPosition
     for (const object of objectsRefs) {
@@ -63,4 +71,4 @@ function randomDegrees() {
 }
 
 
-export { moveFromAToBInLoop, randomDegrees }
+export { advanceTime, moveFromAToBInLoop, randomDegrees }

@@ -28,12 +28,70 @@
     font-stretch: normal;
     font-optical-sizing: auto;
     -webkit-font-smoothing: subpixel-antialiased;
-    color: var(--primary-light-color)
+    color: var(--secondary-light-color);
+    /* the dark glow keeps the text readable in front of the sun */
+    text-shadow: 0 0 2px #2f0f30, 0 0 4px #2f0f30, 0 0 8px #2f0f30, 0 0 14px #2f0f30;
 }
 
 @media all and (max-width: 1120px) {
 
     .loadingContainer .loadingText {
         font-size: var(--main-fontSize-big5);
+    }
+}
+
+/* only visible if loading takes longer, on a fast connection it would just flash */
+.loadingContainer {
+    animation: loading-appear 0.2s 0.3s both;
+}
+
+@keyframes loading-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.progressBar {
+    display: flex;
+    gap: 4px;
+    width: min(360px, 70%);
+    height: 22px;
+    margin-top: calc(var(--main-spacing) / 4);
+    padding: 4px;
+    border: 2px solid var(--secondary-light-color);
+    background-color: rgb(47, 15, 48, 0.8);
+    box-shadow: 0 0 8px var(--tertiary-light-color);
+}
+
+.progressStep {
+    flex: 1;
+}
+
+.stepDone,
+.stepActive {
+    background-color: var(--primary-light-color);
+}
+
+.stepActive {
+    opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .stepActive {
+        animation: step-blink 0.8s steps(2, jump-none) infinite alternate;
+    }
+}
+
+@keyframes step-blink {
+    from {
+        opacity: 0.2;
+    }
+
+    to {
+        opacity: 0.8;
     }
 }

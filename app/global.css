@@ -52,7 +52,7 @@
     --codeblock-font-family: var(--font-sourceCodePro), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --header-navbar-height: 50px;
     --cursor-default: url(/assets/cursors/secondary_mouse_default.cur), default;
-    --cursor-pointer: url(/assets/cursors/secondary_mouse_pointer.cur), pointer;
+    --cursor-pointer: url(/assets/cursors/secondary_mouse_pointer.cur) 6 0, pointer;
 }
 
 /* experimental: p3 colors */

@@ -1,42 +1,42 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import styles from './screen.module.css'
+import { LOADING_STEPS } from './steps'
+import type { LoadingStep } from './steps'
 
-const messages = [
-    'Procedurally generating mountains',
-    'Planting trees',
-    'Straitening the road lines',
-]
+interface IProps {
+    step: LoadingStep
+}
 
-const LoadingScreen: React.FC = () => {
+const LoadingScreen: React.FC<IProps> = (props) => {
 
-    const [loadingMessageState, setLoadingMessageState] = useState<string>(messages[0] + '...')
+    const currentIndex = LOADING_STEPS.findIndex(({ id }) => id === props.step)
 
-    useEffect(() => {
+    // all steps are done
+    if (currentIndex === -1) return null
 
-        let i = 0
-
-        const intervalID = setInterval(() => {
-            i++
-            if (i > (messages.length - 1)) {
-                i = 0
-            }
-            setLoadingMessageState(messages[i] + '...')
-        }, 2000)
-
-        return () => {
-            clearInterval(intervalID)
-        }
-
-    }, [])
+    const message = LOADING_STEPS[currentIndex].message + '...'
 
     return (
-        <>
-            <div className={styles.loadingContainer}>
-                <span className={styles.loadingText}>{loadingMessageState}</span>
+        <div className={styles.loadingContainer}>
+            <span className={styles.loadingText}>{message}</span>
+            <div
+                className={styles.progressBar}
+                role="progressbar"
+                aria-label="Loading the 3D animation"
+                aria-valuemin={0}
+                aria-valuemax={LOADING_STEPS.length}
+                aria-valuenow={currentIndex}
+                aria-valuetext={message}
+            >
+                {LOADING_STEPS.map(({ id }, index) => (
+                    <span
+                        key={id}
+                        className={`${styles.progressStep} ${index < currentIndex ? styles.stepDone : ''} ${index === currentIndex ? styles.stepActive : ''}`}
+                    />
+                ))}
             </div>
-        </>
+        </div>
     )
 }
 
