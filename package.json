@@ -63,7 +63,7 @@
         "remark-frontmatter": "5.0.0",
         "remark-gfm": "4.0.1",
         "remark-mdx-frontmatter": "6.0.0",
-        "remark-table-of-contents": "3.0.0-beta.0",
+        "remark-table-of-contents": "3.0.0-beta.1",
         "shiki": "4.8.3",
         "simplex-noise": "4.0.3",
         "three": "0.187.0",
