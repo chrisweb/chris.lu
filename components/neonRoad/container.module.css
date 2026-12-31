@@ -4,3 +4,20 @@
     position: relative;
     z-index: 10;
 }
+
+/* the 3D scene lies on top of the static image and fades in when it is ready */
+.scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.sceneVisible {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .scene {
+        transition: opacity 0.6s ease-out;
+    }
+}
