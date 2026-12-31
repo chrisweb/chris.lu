@@ -27,6 +27,9 @@ node_modules/
 # written by next dev and next build, each with its own paths
 next-env.d.ts
 
+# TypeScript cache
+*.tsbuildinfo
+
 # ESLint cache (kept out of .next so CI never restores a stale one)
 .eslintcache
 
