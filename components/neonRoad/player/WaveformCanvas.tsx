@@ -18,12 +18,14 @@ const WaveformCanvas = forwardRef<Waveform, IProps>(({ onWaveClickHandler, waveD
         const waveLayoutOptions: IWaveLayoutOptions = {
             waveHeightInPixel: 32,
             waveTopPercentage: 50,
+            sharp: true,
         }
 
         const waveCoreOptions: IWaveCoreOptions = {
             layout: waveLayoutOptions,
             data: initialData,
             waveformClickCallback: onWaveClickHandler,
+            dragToSeek: true,
         }
 
         const waveform = new Waveform(waveCoreOptions)
