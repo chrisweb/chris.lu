@@ -24,6 +24,9 @@ node_modules/
 # Next.js build output
 .next
 
+# written by next dev and next build, each with its own paths
+next-env.d.ts
+
 # ESLint cache (kept out of .next so CI never restores a stale one)
 .eslintcache
 
