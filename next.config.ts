@@ -26,7 +26,16 @@ const nextConfig = (phase: string) => {
             remarkPlugins: [
                 'remark-frontmatter',
                 'remark-mdx-frontmatter',
-                mdxPluginPath('remark-table-of-contents.mjs'),
+                // https://github.com/chrisweb/remark-table-of-contents#options
+                ['remark-table-of-contents', {
+                    containerAttributes: {
+                        id: 'articleToc',
+                    },
+                    navAttributes: {
+                        'aria-label': 'table of contents',
+                    },
+                    maxDepth: 2,
+                }],
                 // https://github.com/remarkjs/remark-gfm
                 ['remark-gfm', { singleTilde: false }],
             ],
