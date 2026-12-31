@@ -35,7 +35,7 @@ const TocHighlight: FC<TocHighlightProps> = (props): JSX.Element => {
 
         const newChildren = Children.map(children, (child) => {
 
-            let clonedChild: ReactNode = child
+            let clonedChild = child
 
             if (isValidElement<ValidAnchorElement>(child)) {
 
