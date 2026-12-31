@@ -62,7 +62,7 @@ All agent sessions on this machine, including those of other projects, share the
 * Ask before downgrades, pins or other version decisions.
 * Update in groups, with a lint and a build after each one, then test in dev.
 * These have to move together: `next` with all `@next/*` packages, `react` with `react-dom` and `@react-three/fiber` (it caps the supported React version), `three` with `postprocessing` (it caps the supported three version).
-* `rehype-github-alerts` is the author's own package, chris.lu is used to test its beta releases live.
+* `rehype-github-alerts` and `remark-table-of-contents` are the author's own packages, chris.lu is used to test their beta releases live.
 
 ## Releasing
 
