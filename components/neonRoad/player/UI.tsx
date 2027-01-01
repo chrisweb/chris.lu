@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState, forwardRef, useCallback, useEffect } from 'react'
-import { PlayerCore, ISoundAttributes, ICoreOptions } from 'web-audio-api-player'
+import { createPlayer, isSupported, type Player, type PlayerOptions, type SoundAttributes } from 'web-audio-api-player'
 import styles from './ui.module.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPlay, faPause, faForwardStep, faEject, faVolumeHigh } from '@fortawesome/free-solid-svg-icons'
@@ -171,7 +171,7 @@ const MIXTAPE = [
     },
 ]
 
-const PlayerUI = forwardRef<PlayerCore, unknown>((_, playerRef) => {
+const PlayerUI = forwardRef<Player, unknown>((_, playerRef) => {
 
     const volumeSliderRef = useRef<HTMLInputElement | null>(null)
 
@@ -197,21 +197,28 @@ const PlayerUI = forwardRef<PlayerCore, unknown>((_, playerRef) => {
         return MIXTAPE
     }, [])
 
-    const initializePlayer = useCallback((): PlayerCore => {
+    const initializePlayer = useCallback((): Player => {
 
-        const options: ICoreOptions = {
+        const options: PlayerOptions = {
             soundsBaseUrl: '/assets/music/',
             loopQueue: true,
             visibilityWatch: true,
+            // errors that happen on their own, for example if the next song can not be loaded
+            onError: (error) => {
+                if (process.env.NODE_ENV === 'development') {
+                    console.log('player error: ', error.code, error)
+                }
+                setIsPlayingState(false)
+            },
         }
 
-        const player = new PlayerCore(options)
+        const player = createPlayer(options)
 
         const mixTape = getMixTape()
 
         mixTape.forEach((song) => {
 
-            const soundAttributes: ISoundAttributes = {
+            const soundAttributes: SoundAttributes = {
                 source: song.source,
                 onLoading: (loadingProgress, maximumValue, currentValue) => {
                     if (process.env.NODE_ENV === 'development') {
@@ -277,9 +284,9 @@ const PlayerUI = forwardRef<PlayerCore, unknown>((_, playerRef) => {
 
     }, [getMixTape])
 
-    const getPlayer = useCallback((): PlayerCore | null => {
+    const getPlayer = useCallback((): Player | null => {
 
-        let player: PlayerCore | null = null
+        let player: Player | null = null
 
         if (typeof playerRef !== 'function' && playerRef !== null) {
             player = playerRef.current
@@ -310,6 +317,8 @@ const PlayerUI = forwardRef<PlayerCore, unknown>((_, playerRef) => {
             if (process.env.NODE_ENV === 'development') {
                 console.log('player next() error: ', error)
             }
+            // the previous song is not playing anymore
+            setIsPlayingState(false)
         })
     }
 
@@ -357,7 +366,11 @@ const PlayerUI = forwardRef<PlayerCore, unknown>((_, playerRef) => {
     const onInputVolumeHandler = () => {
         if (volumeSliderRef.current !== null) {
             const volume = volumeSliderRef.current.value
-            getPlayer()?.setVolume(parseInt(volume))
+            getPlayer()?.setVolume(parseInt(volume)).catch((error: unknown): void => {
+                if (process.env.NODE_ENV === 'development') {
+                    console.log('player setVolume() error: ', error)
+                }
+            })
         }
     }
 
@@ -371,7 +384,8 @@ const PlayerUI = forwardRef<PlayerCore, unknown>((_, playerRef) => {
 
     useEffect(() => {
 
-        if (typeof playerRef !== 'function' && playerRef !== null) {
+        // without web audio there is no player, but the page still works
+        if (typeof playerRef !== 'function' && playerRef !== null && isSupported()) {
             playerRef.current = initializePlayer()
         }
 

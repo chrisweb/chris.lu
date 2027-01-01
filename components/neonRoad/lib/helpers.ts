@@ -70,5 +70,13 @@ function randomDegrees() {
     return Math.floor(Math.random() * (max - min + 1) + min)
 }
 
+// since three.js 0.188 standard materials also reflect the ambient light, like a bright sky
+// all around them, the one of this scene is so strong that the mountains would turn white
+function removeAmbientReflection(fragmentShader: string): string {
+    return fragmentShader.replace('#include <lights_fragment_end>', `
+        radiance = vec3(0.0);
+        #include <lights_fragment_end>
+    `)
+}
 
-export { advanceTime, moveFromAToBInLoop, randomDegrees }
+export { advanceTime, moveFromAToBInLoop, randomDegrees, removeAmbientReflection }
