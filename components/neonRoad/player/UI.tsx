@@ -203,6 +203,8 @@ const PlayerUI = forwardRef<Player, unknown>((_, playerRef) => {
             soundsBaseUrl: '/assets/music/',
             loopQueue: true,
             visibilityWatch: true,
+            // a very short fade (ms) when the music pauses, resumes or jumps, without it you hear a click
+            declickTime: 25,
             // errors that happen on their own, for example if the next song can not be loaded
             onError: (error) => {
                 if (process.env.NODE_ENV === 'development') {

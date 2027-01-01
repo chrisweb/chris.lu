@@ -84,8 +84,10 @@ const anta = Anta({
 export default function RootLayout({ children }: {
     children: React.ReactNode
 }) {
+    // data-scroll-behavior: next.js turns the smooth scrolling (global.css) off during a page
+    // change, without it the new page does not start at the top
     return (
-        <html lang="en" className={`${permanentMarkerFont.variable} ${vt323.variable} ${architectsDaughter.variable} ${sourceCodePro.variable} ${anta.variable}`}>
+        <html lang="en" data-scroll-behavior="smooth" className={`${permanentMarkerFont.variable} ${vt323.variable} ${architectsDaughter.variable} ${sourceCodePro.variable} ${anta.variable}`}>
             <head />
             <body>
                 <header className={styles.layoutHeader}>

@@ -1,0 +1,48 @@
+name: 🐛 Bug Report
+description: Something on the website does not work or looks wrong
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: On which page did it happen?
+      placeholder: https://chris.lu/...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: If you can, add a screenshot or a short video (just drop the file into this field)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce it?
+      placeholder: |
+        1. I opened the page
+        2. I clicked on ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Your browser, operating system and device
+      description: If you are not sure, https://www.whatsmybrowser.org/ tells you
+      placeholder: Safari 26, iOS 26, iPhone 15
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Messages in the console of the browser
+      description: Optional, if there are errors in the developer tools, then paste them here
+      render: text

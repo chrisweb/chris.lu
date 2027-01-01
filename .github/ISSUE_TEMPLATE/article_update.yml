@@ -1,0 +1,42 @@
+name: 📝 Article problem
+description: Something in an article is wrong, outdated or does not work
+labels: [article update]
+body:
+  - type: input
+    id: article
+    attributes:
+      label: Link to the article
+      description: A link to the chapter is even better (hover the heading to get it)
+      placeholder: https://chris.lu/web_development/tutorials/...
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Outdated information
+        - A code example does not work
+        - A mistake in the explanation
+        - A typo
+        - A dead link or missing image
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: If you can, quote the sentence or the code
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: How would you fix it?
+      description: Optional, a link to the documentation helps a lot
+  - type: textarea
+    id: versions
+    attributes:
+      label: Which versions do you use?
+      description: Only if a code example does not work, for example the versions of Node.js, Next.js and the packages of the article, and the full error message

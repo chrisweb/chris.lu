@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 Questions
+    url: https://github.com/chrisweb/chris.lu/discussions/categories/q-a
+    about: You have a question about an article or the code of this blog
+  - name: 💡 Ideas
+    url: https://github.com/chrisweb/chris.lu/discussions/categories/ideas
+    about: You have an idea for a new article or a feature

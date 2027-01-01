@@ -5,6 +5,20 @@
     z-index: 10;
 }
 
+.staticImage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* up to this width the navigation is above the header instead of on top of it, which leaves
+   room for a bigger sun and city, the camera of the scene uses the same zoom (see Canvas.tsx) */
+@media all and (max-width: 1300px) {
+    .staticImage img {
+        transform: scale(1.25);
+    }
+}
+
 /* the 3D scene lies on top of the static image and fades in when it is ready */
 .scene {
     position: absolute;
