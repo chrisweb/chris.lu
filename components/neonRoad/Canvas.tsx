@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Canvas } from '@react-three/fiber'
 import type { GLProps, RootState } from '@react-three/fiber'
 import { PerspectiveCamera /*, OrbitControls, useDetectGPU, StatsGl*/ } from '@react-three/drei'
@@ -25,6 +25,22 @@ interface IProps {
 // waiting: still loading, nothing gets drawn
 // hidden: the first frames get drawn but are not visible yet
 type SceneStatus = 'waiting' | 'hidden' | 'visible'
+
+// on smaller screens the camera zooms in, to show the sun and the city bigger,
+// the static image does the same: always change both (see container.module.css)
+const ZOOM_MEDIA_QUERY = '(max-width: 1300px)'
+const SMALL_SCREEN_ZOOM = 1.25
+
+const getCameraZoom = (): number => window.matchMedia(ZOOM_MEDIA_QUERY).matches ? SMALL_SCREEN_ZOOM : 1
+
+// for example when a phone gets rotated
+const onCameraZoomChange = (callback: () => void) => {
+    const mediaQuery = window.matchMedia(ZOOM_MEDIA_QUERY)
+    mediaQuery.addEventListener('change', callback)
+    return () => {
+        mediaQuery.removeEventListener('change', callback)
+    }
+}
 
 const NeonRoadCanvas: React.FC<IProps> = (props) => {
 
@@ -87,6 +103,8 @@ const NeonRoadCanvas: React.FC<IProps> = (props) => {
         })
     }, [])
 
+    const cameraZoom = useSyncExternalStore(onCameraZoomChange, getCameraZoom)
+
     const isDrawing = !isGpuLostState && (statusState === 'hidden' || (statusState === 'visible' && isInViewState))
 
     const aspect = (props.containerRef?.current?.clientWidth)
@@ -126,6 +144,7 @@ const NeonRoadCanvas: React.FC<IProps> = (props) => {
                 <PerspectiveCamera
                     makeDefault={true}
                     fov={68}
+                    zoom={cameraZoom}
                     near={0.01}
                     far={3}
                     position={[0, 0.06, 1]}
