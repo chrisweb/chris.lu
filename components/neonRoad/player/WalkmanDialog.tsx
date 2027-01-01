@@ -81,7 +81,9 @@ const WalkmanDialog: React.FC<IProps> = (props) => {
             onAnimationEnd={animationEndHandler}
             className={`${styles.reset} ${styles.dialog}`}
         >
-            {children}
+            <div className={styles.walkman}>
+                {children}
+            </div>
         </dialog>,
         document.body
     )

@@ -12,18 +12,30 @@
     position: fixed;
     left: auto;
     top: -238px;
-    perspective: 600px;
     z-index: 40;
+    /* the dialog itself only moves, it has its own flat layer and the walkman tilts inside of it:
+       Safari puts tilted elements in the same 3D space as the rest of the page, the half that
+       tilts backwards would disappear behind the header */
+    will-change: transform;
+}
+
+.walkman {
+    width: 100%;
+    height: 100%;
+    perspective: 600px;
 }
 
 @media all and (max-width: 1120px) {
     .dialog {
-        background-color: rgba(0 0 0 / 0.7);
         width: 322px;
         height: 197px;
         right: 0;
         left: 0;
         margin: 0 auto;
+    }
+
+    .walkman {
+        background-color: rgba(0 0 0 / 0.7);
     }
 }
 
@@ -31,34 +43,58 @@
     animation: openAnimation 1s ease-out forwards;
 }
 
+.dialog[open] .walkman {
+    animation: tiltForwardAnimation 1s ease-out forwards;
+}
+
 .dialog.close {
     animation: closeAnimation 1s ease-in forwards;
+}
+
+.dialog.close .walkman {
+    animation: tiltBackAnimation 1s ease-in forwards;
 }
 
 @keyframes openAnimation {
     from {
         top: -238px;
-        /* prefixed version must come BEFORE the standard property (see navigation.module.css) */
-        -webkit-transform: perspective(400px) rotateX(20deg);
-        transform: perspective(400px) rotateX(20deg);
     }
 
     to {
         top: calc(var(--main-spacing) + var(--header-navbar-height));
-        -webkit-transform: perspective(400px) rotateX(0deg);
-        transform: perspective(400px) rotateX(0deg);
     }
 }
 
 @keyframes closeAnimation {
     from {
         top: calc(var(--main-spacing) + var(--header-navbar-height));
+    }
+
+    to {
+        top: -238px;
+    }
+}
+
+@keyframes tiltForwardAnimation {
+    from {
+        /* prefixed version must come BEFORE the standard property (see navigation.module.css) */
+        -webkit-transform: perspective(400px) rotateX(20deg);
+        transform: perspective(400px) rotateX(20deg);
+    }
+
+    to {
+        -webkit-transform: perspective(400px) rotateX(0deg);
+        transform: perspective(400px) rotateX(0deg);
+    }
+}
+
+@keyframes tiltBackAnimation {
+    from {
         -webkit-transform: perspective(400px) rotateX(0deg);
         transform: perspective(400px) rotateX(0deg);
     }
 
     to {
-        top: -238px;
         -webkit-transform: perspective(400px) rotateX(20deg);
         transform: perspective(400px) rotateX(20deg);
     }
