@@ -40,7 +40,7 @@ I had a lot of fun doing my 80s style [WebGL](https://developer.mozilla.org/en-U
 
 ### Music player
 
-On the top right there is a jukebox like music player, you can click on the waveform (or drag it) to jump to another position in the song. The songs are made by some amazing artists, you will find all of them in the [music credits](public/assets/music/CREDITS.txt).
+On the top right there is a jukebox like music player, in a wide window you also see the waveform of the song, click on it (or drag it) to jump to another position. The songs are made by some amazing artists, you will find all of them in the [music credits](public/assets/music/CREDITS.txt).
 
 ### My own packages
 
@@ -119,6 +119,8 @@ More details about the architecture (and why some things are the way they are) a
 ## Feedback & bug reports
 
 If you have feedback or want to discuss something, please use the [chris.lu github discussions](https://github.com/chrisweb/chris.lu/discussions), and if you find a bug, please report it using the [github issues](https://github.com/chrisweb/chris.lu/issues)
+
+You want to fix something yourself? The [contributing guide](CONTRIBUTING.md) explains how.
 
 ## License
 
