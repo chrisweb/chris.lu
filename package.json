@@ -51,7 +51,7 @@
         "glob": "15.0.20",
         "hast-util-from-html-isomorphic": "2.0.0",
         "next": "16.5.3",
-        "postprocessing": "6.39.6",
+        "postprocessing": "6.39.7",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "react-swipeable": "7.0.2",
@@ -66,10 +66,10 @@
         "remark-table-of-contents": "3.0.0-beta.1",
         "shiki": "4.8.3",
         "simplex-noise": "4.0.3",
-        "three": "0.187.0",
+        "three": "0.188.0",
         "vfile-matter": "5.0.1",
         "waveform-visualizer": "5.0.0-beta.2",
-        "web-audio-api-player": "6.0.0-beta.1"
+        "web-audio-api-player": "6.0.0-beta.4"
     },
     "devDependencies": {
         "@eslint-react/eslint-plugin": "5.30.10",

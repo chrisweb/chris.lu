@@ -1,5 +1,6 @@
 import { MeshDepthMaterial } from 'three'
 import type { IUniform, Material, MeshStandardMaterial } from 'three'
+import { removeAmbientReflection } from './helpers'
 
 export interface IWindOptions {
     time: IUniform<number>
@@ -78,7 +79,8 @@ function addWind<T extends Material>(material: T, options: IWindOptions): T {
     material.onBeforeCompile = (shader) => {
         shader.uniforms.windTime = options.time
         shader.vertexShader = WIND_UNIFORMS + shader.vertexShader.replace('#include <begin_vertex>', WIND_VERTEX)
-        shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', EMISSIVE_FRAGMENT)
+        shader.fragmentShader = removeAmbientReflection(shader.fragmentShader)
+            .replace('#include <emissivemap_fragment>', EMISSIVE_FRAGMENT)
     }
 
     return material

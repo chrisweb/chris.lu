@@ -6,6 +6,7 @@ import { MeshStandardMaterial, PlaneGeometry, DataTexture, RedFormat, LinearFilt
 import type { Mesh } from 'three'
 import { createNoise2D } from 'simplex-noise'
 import type { RoadReflection } from './lib/RoadReflection'
+import { removeAmbientReflection } from './lib/helpers'
 
 export interface ITerrainProps {
     zPositions: number[]
@@ -128,7 +129,7 @@ function createTerrainMaterial(displacementMap: DataTexture, reflection: RoadRef
         shader.vertexShader = REFLECTION_UNIFORMS_VERTEX + shader.vertexShader
             .replace('#include <project_vertex>', REFLECTION_VERTEX)
 
-        shader.fragmentShader = REFLECTION_UNIFORMS_FRAGMENT + shader.fragmentShader
+        shader.fragmentShader = REFLECTION_UNIFORMS_FRAGMENT + removeAmbientReflection(shader.fragmentShader)
             .replace('#include <map_fragment>', GRID_FRAGMENT)
             // only the lines glow
             .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= gridLine;')

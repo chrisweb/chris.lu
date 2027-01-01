@@ -1,11 +1,5 @@
 <a href="https://chris.lu">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/chrisweb/chrisweb/main/public/chris-lu_banner.avif" type="image/avif" />
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/chrisweb/chrisweb/main/public/chris-lu_banner.webp" type="image/webp" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/chrisweb/chrisweb/main/public/chris-lu_banner.avif" type="image/avif" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/chrisweb/chrisweb/main/public/chris-lu_banner.webp" type="image/webp" />
-    <img src="https://raw.githubusercontent.com/chrisweb/chrisweb/main/public/chris-lu_banner.jpg" alt="chris.lu banner" />
-  </picture>
+  <img src=".github/banner.webp" alt="chris.lu banner: an 80s style landscape with a road, palm trees and a city in front of the sunset" />
 </a>
 
 # chris.lu
@@ -20,29 +14,49 @@ On [chris.lu](https://chris.lu), you will find my tutorials and can learn more a
 
 During development, I wrote a ["Next.js static first starterkit" tutorial](https://chris.lu/web_development/tutorials/next-js-static-first-mdx-starterkit) showcasing the technologies used in this blog. My favorite approach when working with Next.js is to start with a static core, later you can add dynamic islands where necessary.
 
+* [Next.js](https://nextjs.org/) (App Router and Turbopack) and [React](https://react.dev/) (with the React Compiler)
+* [TypeScript](https://www.typescriptlang.org/), also for the links between pages (typed routes)
+* [MDX](https://mdxjs.com/) for the content
+* [three.js](https://threejs.org/) and [react-three-fiber](https://github.com/pmndrs/react-three-fiber) for the header animation
+* [ESLint](https://eslint.org/) (flat config) for the code and the content
+* [Vercel](https://vercel.com/) for the hosting
+
 ### Content & MDX
 
-I added [MDX](https://mdxjs.com/) support to be able to create content using **@next/mdx**. The project uses a comprehensive MDX plugin pipeline:
+There is no CMS, the articles (and most other pages) are MDX files in the `app/` directory. I added MDX support using **@next/mdx** and these plugins (the configuration is in [next.config.ts](next.config.ts) and [lib/mdx](lib/mdx)):
 
-* **Remark plugins**: `remark-gfm`, `remark-frontmatter`, `remark-mdx-frontmatter`, [remark-table-of-contents](https://github.com/chrisweb/remark-table-of-contents) (custom)
-* **Rehype plugins**: `rehype-pretty-code`, [rehype-github-alerts](https://github.com/chrisweb/rehype-github-alerts) (custom), `rehype-slug`, `rehype-autolink-headings`, `rehype-mdx-import-media`
+* **Remark plugins**: `remark-frontmatter`, `remark-mdx-frontmatter`, [remark-table-of-contents](https://github.com/chrisweb/remark-table-of-contents) (my own), `remark-gfm`
+* **Rehype plugins**: `rehype-pretty-code` (code highlighting using [shiki](https://shiki.style/)), `rehype-slug`, `rehype-mdx-import-media`, `rehype-autolink-headings`, [rehype-github-alerts](https://github.com/chrisweb/rehype-github-alerts) (my own)
 
-Content is written as MDX files in the `app/` directory with YAML frontmatter for metadata. The `%toc%` placeholder auto-generates a table of contents.
+### Header animation
 
-### Special Features
+I had a lot of fun doing my 80s style [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) header animation (the source is in [components/neonRoad](components/neonRoad)), to see it visit [chris.lu](https://chris.lu) and press start:
 
-**WebGL Header Animation**: I had a lot of fun doing my [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) header animation using [react-three-fiber](https://github.com/pmndrs/react-three-fiber) (a React renderer for [three.js](https://github.com/mrdoob/three.js)). The animation is dynamically imported and includes adaptive DPR for performance.
+* the ground, the sun and the city are drawn in code instead of using images, the mountains are different on every visit
+* the road reflects the scene, the palm trees move in the wind and the windows of the city light up one after the other
+* it only gets loaded after you press start, a loading screen shows the progress
+* it pauses when you scroll away and lowers its resolution on slow devices
+* if a browser can't display it, then you will see a static image instead
 
-**Music Player**: I also added a jukebox like music player (on the top right) using my [web-audio-api-player](https://github.com/chrisweb/web-audio-api-player) and added a dynamic waveform using my [waveform-visualizer](https://github.com/chrisweb/waveform-visualizer) and [waveform-data-generator](https://github.com/chrisweb/waveform-data-generator) packages
+### Music player
+
+On the top right there is a jukebox like music player, you can click on the waveform (or drag it) to jump to another position in the song. The songs are made by some amazing artists, you will find all of them in the [music credits](public/assets/music/CREDITS.txt).
+
+### My own packages
+
+I use this blog to test the beta versions of my open source packages in a real project:
+
+| Package                                                                          | What it does on chris.lu                                                            |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [web-audio-api-player](https://github.com/chrisweb/web-audio-api-player)         | plays the music                                                                     |
+| [waveform-visualizer](https://github.com/chrisweb/waveform-visualizer)           | draws the waveform of the song                                                      |
+| [waveform-data-generator](https://github.com/chrisweb/waveform-data-generator)   | creates the data for the waveforms (not a dependency, the data is part of the code) |
+| [remark-table-of-contents](https://github.com/chrisweb/remark-table-of-contents) | creates the table of contents of the articles                                       |
+| [rehype-github-alerts](https://github.com/chrisweb/rehype-github-alerts)         | adds alerts (notes, tips, warnings) like the ones on GitHub                         |
 
 ## Quick Start
 
-### Prerequisites
-
-* **Node.js** >= 22.13.0
-* **npm** (comes with Node.js)
-
-### Installation & First Run
+You need **Node.js** >= 22.13.0 (to check your version use `node -v`) and **npm** (comes with Node.js), there are no environment variables to set.
 
 1. Clone the repository:
    ```bash
@@ -50,61 +64,57 @@ Content is written as MDX files in the `app/` directory with YAML frontmatter fo
    cd chris.lu
    ```
 
-2. Install dependencies:
+1. Install the dependencies:
    ```bash
    npm i
    ```
 
-3. Start the development server:
+1. Start the development server:
    ```bash
    npm run dev
    ```
 
-4. Open <http://localhost:3000> in your browser
+1. Open <http://localhost:3000> in your browser
 
 ### Troubleshooting
 
-* **Port already in use**: Set a custom port with `PORT=3001 npm run dev`
-* **Build errors**: Try `npm run lint-fix` to auto-fix linting issues
-* **Node version mismatch**: Check your Node version with `node -v` (must be >= 22.13.0)
+* **Port already in use**: use another port with `npm run dev -- -p 3001`
+* **"Cannot find module" after removing a dependency**: stop the development server, delete the `.next/dev` directory and start it again
 
-## Development Workflow
+## Commands
 
-### Running Locally
+| Command                | What it does                                                       |
+| ---------------------- | ------------------------------------------------------------------ |
+| `npm run dev`          | starts the development server                                      |
+| `npm run dev-ssl`      | same, but using https (Next.js creates a self signed certificate)  |
+| `npm run build`        | creates the production build, it does NOT lint                     |
+| `npm start`            | starts the production build                                        |
+| `npm run lint`         | checks the code and the content, use it before every commit        |
+| `npm run lint-fix`     | same, but also fixes what can be fixed automatically               |
+| `npm run lint-nocache` | lints without the cache, in case the result looks wrong            |
+| `npm run check-urls`   | searches for dead links in the content, I use it from time to time |
 
-* `npm run dev` - Standard development server
-* `npm run dev-ssl` - Development with self-signed SSL certificate (requires certificate setup)
+## Creating content
 
-### Linting
-
-The project uses ESLint 9 with flat config for code and MDX content:
-
-* `npm run lint` - Check code and MDX for issues (not part of the build)
-* `npm run lint-fix` - Auto-fix linting problems
-* `npm run lint-nocache` - Lint without cache (useful for debugging)
-* `npm run lint-debug` - Verbose linting output
-* `npm run check-urls` - Validate external URLs in content (run sporadically, not in build)
-
-**When to use which**:
-
-* During development: `npm run lint-fix` to auto-correct issues
-* Before committing: `npm run lint` to verify
-* Periodically: `npm run check-urls` to validate external links
-
-### Creating Content
-
-1. **Blog posts/tutorials**: Create `.mdx` files in `app/web_development/posts/` or `app/web_development/tutorials/`
-2. **Add frontmatter** at the top of each MDX file:
+1. Create a directory in `app/web_development/posts/` or `app/web_development/tutorials/` (its name will be the URL) and add a `page.mdx` file
+1. Add the frontmatter at the top of the file:
    ```yaml
    ---
-   title: "Your Post Title"
-   description: "Brief description"
-   date: "2025-01-15"
+   title: Your post title
+   description: A short description, search engines will display it
+   keywords: ['keyword', 'another keyword']
+   published: 2027-01-01T10:00:00.000Z
+   modified: 2027-01-01T10:00:00.000Z
+   permalink: https://chris.lu/web_development/posts/your-post
+   section: Web development
    ---
    ```
-3. **Table of contents**: Use `%toc%` placeholder where you want the TOC to appear
-4. **Images**: Place in `public/assets/images/` and reference with `/assets/images/your-image.jpg`
-5. **OpenGraph images**: Create `opengraph-image.tsx` in the same directory as your page or use a global opengraph for a route segment as done in app\web\_development\og\[key]
+1. Below the frontmatter, export the `metadata` (it is easiest to copy that part from an existing article)
+1. Add the `%toc%` placeholder where you want the table of contents to appear
+1. Put the images in `public/assets/images/` and use a relative path to display them: `![description](../../../../public/assets/images/your-image.png)`
+1. For the image that social networks display, add an entry to [shared/image-info.ts](shared/image-info.ts) or put an `opengraph-image.tsx` next to your page
+
+More details about the architecture (and why some things are the way they are) are in the [CLAUDE.md](CLAUDE.md), it is meant for AI agents but is useful for humans too.
 
 ## Feedback & bug reports
 
@@ -112,4 +122,4 @@ If you have feedback or want to discuss something, please use the [chris.lu gith
 
 ## License
 
-Link to the [license document](https://github.com/chrisweb/chris.lu/blob/main/LICENSE)
+The code is licensed under MIT, the written content under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (see the [license document](LICENSE)). The songs have their own licenses, they are listed in the [music credits](public/assets/music/CREDITS.txt).

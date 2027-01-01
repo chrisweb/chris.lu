@@ -5,7 +5,7 @@ import StaticImage from './StaticImage'
 import StartScreen from './start/Screen'
 import dynamic from 'next/dynamic'
 import PlayerUI from './player/UI'
-import { PlayerCore } from 'web-audio-api-player'
+import type { Player } from 'web-audio-api-player'
 import HeaderTitle from '@/components/header/Title'
 import LoadingScreen from './loading/Screen'
 import AnimationErrorBoundary from './loading/ErrorBoundary'
@@ -33,7 +33,7 @@ const Container: React.FC = () => {
     const [loadingStepState, setLoadingStepState] = useState<LoadingStep>('code')
 
     const containerRef = useRef<HTMLDivElement>(null)
-    const playerRef = useRef<PlayerCore>(null)
+    const playerRef = useRef<Player>(null)
     const powerOffButtonRef = useRef<HTMLButtonElement>(null)
 
     const playCallback = useCallback((playMusic: boolean) => {
