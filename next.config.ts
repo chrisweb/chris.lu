@@ -169,9 +169,11 @@ const securityHeadersConfig = (phase: string) => {
         // it would not work with the current version of next.js
 
         // child-src is because safari <= 15.4 does not support worker-src
+        // media-src data: is for the web-audio-api-player, on the first click it plays a
+        // moment of silence (a data url) to unlock its audio elements
         const defaultCSPDirectives = `
             default-src 'none';
-            media-src 'self';
+            media-src 'self' data:;
             object-src 'none';
             worker-src 'self';
             child-src 'self';
